@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioBot Visual · Análisis (Vacío y Error)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569;
+      --primary: #0284C7; --ok: #16A34A; --warn: #D97706; --err: #DC2626;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .app { width: 100%; min-height: 884px; background: var(--surface); display: flex; flex-direction: column; }
+    header { padding: 14px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+    .btn-ghost { background: none; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; }
+    main { flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+    .upload-box { border: 2px dashed #CBD5E1; border-radius: 16px; padding: 28px 20px; text-align: center; background: var(--bg); display: flex; flex-direction: column; align-items: center; }
+    .upload-icon { width: 48px; height: 48px; border-radius: 12px; background: #E0F2FE; color: var(--primary); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+    h2 { font-size: 18px; line-height: 24px; font-weight: 600; margin: 0 0 8px; color: var(--text); }
+    .desc { font-size: 14px; line-height: 20px; color: var(--muted); margin: 0 0 16px; }
+    .btn-primary { background: var(--primary); color: #FFFFFF; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; line-height: 20px; font-weight: 600; cursor: pointer; width: 100%; }
+    .btn-secondary { background: #FFFFFF; color: var(--primary); border: 1px solid #BAE6FD; padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; margin-top: 10px; }
+    .section-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-top: 6px; }
+    .error-box { background: #FEF2F2; border: 1px solid var(--err); color: var(--err); padding: 14px; border-radius: 12px; font-size: 14px; line-height: 20px; display: flex; flex-direction: column; gap: 10px; }
+    .error-head { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .btn-error { background: var(--err); color: #FFFFFF; border: none; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; align-self: flex-start; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMzIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIAogIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzBGMTcyQSIgLz4KICA8cGF0aCBkPSJNMTYgNDJIMjVMMjkgMzNMMzQgNTJMNDAgMjRMNDUgNDVMNDkgNDBINTYiIHN0cm9rZT0iIzA2QjZENCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjQwIiByPSIzIiBmaWxsPSIjRkZGRkZGIiAvPgogIAogIDx0ZXh0IHg9Ijc4IiB5PSI0MiIgZmlsbD0iIzBGMTcyQSIgZm9udC1mYW1pbHk9IkludGVyLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSItMC41Ij5DYXJkaW9Cb3Q8L3RleHQ+CiAgPHRleHQgeD0iNzgiIHk9IjYxIiBmaWxsPSIjMDI4NEM3IiBmb250LWZhbWlseT0iSW50ZXIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zaXplPSIxNCIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+VklTVUFMIMK3IEVDRyBBSTwvdGV4dD4KPC9zdmc+" alt="CardioBot Visual" style="height: 36px; width: auto;" data-stitch-original-src="a73491f89203353b===../../images/cardiobot-logo.svg">
+      <button class="btn-ghost">Nuevo ECG</button>
+    </header>
+
+    <main>
+      <div class="section-label">Estado Vacío · Listo para cargar</div>
+      <div class="upload-box">
+        <div class="upload-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </div>
+        <h2>Analizar Electrocardiograma</h2>
+        <p class="desc">Sube una imagen clara del trazado (12 derivaciones o tira de ritmo) para obtener lectura morfológica y audio.</p>
+        <button class="btn-primary">Subir trazado ECG</button>
+        <button class="btn-secondary">Cargar ECG de ejemplo</button>
+      </div>
+
+      <div class="section-label">Estado de Error · Imagen borrosa o no es ECG</div>
+      <div class="error-box">
+        <div class="error-head">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          <span>No se pudo procesar la imagen</span>
+        </div>
+        <div>Verifica tu conexión o asegúrate de subir una fotografía nítida del ECG.</div>
+        <button class="btn-error">Subir otra foto</button>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A; }
+    .board { width: 560px; padding: 28px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .sub { font-size: 13px; line-height: 19px; color: #475569; margin: 0 0 18px; }
+    .font-pill { display: inline-flex; align-items: center; gap: 8px; background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 14px; margin-bottom: 18px; width: 100%; justify-content: space-between; }
+    .font-name { font-size: 16px; font-weight: 700; color: #0F172A; }
+    .font-weights { font-size: 12px; color: #0284C7; font-weight: 600; background: #E0F2FE; padding: 3px 10px; border-radius: 99px; }
+    .list { display: flex; flex-direction: column; gap: 10px; }
+    .row { border: 1px solid #E2E8F0; border-radius: 12px; padding: 12px 14px; background: #F8FAFC; display: flex; justify-content: space-between; align-items: center; gap: 14px; }
+    .meta { font-size: 11px; color: #475569; margin-top: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge { font-size: 11px; font-weight: 600; color: #475569; background: #FFFFFF; border: 1px solid #CBD5E1; padding: 3px 8px; border-radius: 6px; white-space: nowrap; }
+    .h1-sample { font-size: 24px; line-height: 32px; font-weight: 700; color: #0F172A; }
+    .h2-sample { font-size: 18px; line-height: 24px; font-weight: 600; color: #0F172A; }
+    .body-sample { font-size: 15px; line-height: 22px; font-weight: 400; color: #0F172A; }
+    .bpm-sample { font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: #16A34A; }
+    .btn-sample { display: inline-block; background: #0284C7; color: #FFFFFF; font-size: 15px; line-height: 20px; font-weight: 600; padding: 8px 16px; border-radius: 8px; }
+    .ethics-sample { font-size: 12px; line-height: 18px; font-weight: 400; color: #475569; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">02 · Tipografía</div>
+    <h1>Jerarquía Tipográfica</h1>
+    <p class="sub">Reglas definidas en <code style="background:#E0F2FE;color:#0284C7;padding:1px 6px;border-radius:4px;font-weight:600;">gemini-code-1796943915500.css</code>.</p>
+
+    <div class="font-pill">
+      <div>
+        <div class="font-name">Inter</div>
+        <div style="font-size:12px;color:#475569;">Fallback: system-ui, -apple-system, sans-serif</div>
+      </div>
+      <span class="font-weights">Pesos: 400 · 600 · 700</span>
+    </div>
+
+    <div class="list">
+      <div class="row">
+        <div>
+          <div class="h1-sample">Título Principal (.h1-titulo)</div>
+          <div class="meta">24 px · interlineado 32 px · Bold (700)</div>
+        </div>
+        <span class="badge">H1</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="h2-sample">Analizar Electrocardiograma</div>
+          <div class="meta">18 px · interlineado 24 px · SemiBold (600)</div>
+        </div>
+        <span class="badge">.h2-subtitulo</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="body-sample">Lectura morfológica y preguntas de seguimiento.</div>
+          <div class="meta">15 px · interlineado 22 px · Regular (400)</div>
+        </div>
+        <span class="badge">.body-chat</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="bpm-sample">78 BPM</div>
+          <div class="meta">28 px · interlineado 34 px · Bold (700) · tabular-nums</div>
+        </div>
+        <span class="badge">.metrica-bpm</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <span class="btn-sample">Subir trazado ECG</span>
+          <div class="meta" style="margin-top:6px;">15 px · interlineado 20 px · SemiBold (600)</div>
+        </div>
+        <span class="badge">.btn-primario</span>
+      </div>
+
+      <div class="row">
+        <div>
+          <div class="ethics-sample">Aviso Ético (Módulo VI): Fines estrictamente académicos.</div>
+          <div class="meta">12 px · interlineado 18 px · Regular (400)</div>
+        </div>
+        <span class="badge">.nota-etica</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

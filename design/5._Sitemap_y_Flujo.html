@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A; }
+    .board { width: 760px; padding: 28px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .sub { font-size: 13px; line-height: 19px; color: #475569; margin: 0 0 22px; }
+    .flow { display: flex; flex-direction: column; gap: 12px; }
+    .step-row { display: flex; align-items: stretch; gap: 14px; }
+    .node { flex: 1; border: 1.5px solid #CBD5E1; border-radius: 12px; padding: 14px 16px; background: #F8FAFC; }
+    .node.active { border-color: #0284C7; background: #FFFFFF; }
+    .node.error { border-color: #DC2626; background: #FEF2F2; }
+    .node.success { border-color: #16A34A; background: #F0FDF4; }
+    .n-tag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #0284C7; margin-bottom: 4px; }
+    .error .n-tag { color: #DC2626; }
+    .success .n-tag { color: #16A34A; }
+    .n-title { font-size: 15px; font-weight: 700; color: #0F172A; margin-bottom: 4px; }
+    .n-desc { font-size: 12px; line-height: 17px; color: #475569; }
+    .arrow-down { display: flex; align-items: center; gap: 10px; padding-left: 24px; color: #0284C7; font-size: 12px; font-weight: 600; }
+    .action-pill { background: #E0F2FE; color: #0284C7; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+    .return-pill { background: #FEF2F2; color: #DC2626; border: 1px solid #FECACA; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-block; margin-top: 6px; }
+    .subcards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .subcard { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 8px; padding: 8px 10px; font-size: 12px; color: #0F172A; }
+    .subcard strong { display: block; font-size: 11px; color: #475569; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">05 · Sitemap y Flujo</div>
+    <h1>Árbol de Pantallas y Recorrido de la Tarea</h1>
+    <p class="sub">Flujo completo basado en <code style="background:#E0F2FE;color:#0284C7;padding:1px 6px;border-radius:4px;font-weight:600;">gemini-code-1796943922095.txt</code>, incluyendo retorno y corrección de errores.</p>
+
+    <div class="flow">
+      <div class="node active">
+        <div class="n-tag">Paso 1</div>
+        <div class="n-title">Pantalla de Bienvenida</div>
+        <div class="n-desc">Presentación de CardioBot Visual · Asistente académico de ECG.</div>
+      </div>
+
+      <div class="arrow-down">
+        <span>↓</span>
+        <span class="action-pill">Acción: Clic en "Iniciar análisis" o comando /start en Telegram</span>
+      </div>
+
+      <div class="node active">
+        <div class="n-tag">Paso 2</div>
+        <div class="n-title">Espacio de Análisis (Estado Vacío)</div>
+        <div class="n-desc">Zona de carga para imagen de 12 derivaciones o tira de ritmo.</div>
+      </div>
+
+      <div class="arrow-down">
+        <span>↓</span>
+        <span class="action-pill">Acción: Seleccionar foto / cámara o elegir "Cargar ECG de ejemplo"</span>
+      </div>
+
+      <div class="step-row">
+        <div class="node active" style="flex:1.1;">
+          <div class="n-tag">Paso 3</div>
+          <div class="n-title">Procesamiento Multimodal (Carga)</div>
+          <div class="n-desc">Envío de imagen al webhook n8n + análisis con Gemini (intervalos R-R, ritmo y ondas).</div>
+        </div>
+        <div class="node error" style="flex:1;">
+          <div class="n-tag">Desvío por Error</div>
+          <div class="n-title">Imagen borrosa / No es ECG</div>
+          <div class="n-desc">Fallo de lectura o conexión.</div>
+          <span class="return-pill">↺ Botón "Subir otra foto" → vuelve a Paso 2</span>
+        </div>
+      </div>
+
+      <div class="arrow-down">
+        <span>↓</span>
+        <span class="action-pill" style="background:#DCFCE7;color:#16A34A;">Éxito en n8n + Gemini</span>
+      </div>
+
+      <div class="node success">
+        <div class="n-tag">Paso 4</div>
+        <div class="n-title">Vista de Resultados + Chat Activo</div>
+        <div class="subcards">
+          <div class="subcard"><strong>Tarjeta 1</strong>Medidor gráfico de BPM (clic para ampliar)</div>
+          <div class="subcard"><strong>Tarjeta 2</strong>Reproductor de audio explicativo (TTS)</div>
+          <div class="subcard"><strong>Tarjeta 3</strong>Informe: Frecuencia, Ritmo, Ondas y Aviso Ético</div>
+          <div class="subcard"><strong>Barra inferior</strong>Campo de texto para preguntas de seguimiento</div>
+        </div>
+        <span class="return-pill" style="background:#FFFFFF;color:#0284C7;border-color:#BAE6FD;margin-top:10px;">↺ Retorno: Botón superior "Nuevo ECG" o comando /nuevo → limpia memoria y vuelve a Paso 2</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

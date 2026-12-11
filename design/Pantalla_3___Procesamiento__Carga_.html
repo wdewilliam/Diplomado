@@ -1,0 +1,61 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioBot Visual · Procesamiento Multimodal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569;
+      --primary: #0284C7; --ok: #16A34A; --warn: #D97706; --err: #DC2626;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .app { width: 100%; min-height: 884px; background: var(--surface); display: flex; flex-direction: column; }
+    header { padding: 14px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+    .btn-ghost { background: none; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    main { flex: 1; padding: 20px; display: flex; flex-direction: column; justify-content: center; gap: 16px; }
+    .loading-card { border: 1px solid #E2E8F0; border-radius: 16px; padding: 36px 24px; text-align: center; background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .pulse-ring { width: 64px; height: 64px; border-radius: 99px; background: #E0F2FE; display: flex; align-items: center; justify-content: center; color: var(--primary); }
+    .title { font-size: 18px; line-height: 24px; font-weight: 600; color: var(--text); margin: 0; }
+    .sub { font-size: 14px; line-height: 20px; color: var(--muted); margin: 0; }
+    .steps { width: 100%; margin-top: 8px; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+    .step { background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
+    .done { color: var(--ok); font-weight: 600; font-size: 12px; }
+    .active { color: var(--primary); font-weight: 600; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMzIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIAogIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzBGMTcyQSIgLz4KICA8cGF0aCBkPSJNMTYgNDJIMjVMMjkgMzNMMzQgNTJMNDAgMjRMNDUgNDVMNDkgNDBINTYiIHN0cm9rZT0iIzA2QjZENCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjQwIiByPSIzIiBmaWxsPSIjRkZGRkZGIiAvPgogIAogIDx0ZXh0IHg9Ijc4IiB5PSI0MiIgZmlsbD0iIzBGMTcyQSIgZm9udC1mYW1pbHk9IkludGVyLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSItMC41Ij5DYXJkaW9Cb3Q8L3RleHQ+CiAgPHRleHQgeD0iNzgiIHk9IjYxIiBmaWxsPSIjMDI4NEM3IiBmb250LWZhbWlseT0iSW50ZXIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zaXplPSIxNCIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+VklTVUFMIMK3IEVDRyBBSTwvdGV4dD4KPC9zdmc+" alt="CardioBot Visual" style="height: 36px; width: auto;" data-stitch-original-src="a73491f89203353b===../../images/cardiobot-logo.svg">
+      <button class="btn-ghost" disabled>Nuevo ECG</button>
+    </header>
+
+    <main>
+      <div class="loading-card">
+        <div class="pulse-ring">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l2-5 3 10 3-13 2 9 2-3h2"></path></svg>
+        </div>
+        <h2 class="title">Analizando señal bioeléctrica...</h2>
+        <p class="sub">Calculando intervalos R-R, ritmo y morfología de ondas.</p>
+
+        <div class="steps">
+          <div class="step">
+            <span>1. Validación de imagen ECG</span>
+            <span class="done">✓ Listo</span>
+          </div>
+          <div class="step">
+            <span>2. Procesamiento n8n + Gemini</span>
+            <span class="active">En curso…</span>
+          </div>
+          <div class="step">
+            <span>3. Generación de medidor y audio</span>
+            <span style="color:#94A3B8;font-size:12px;">Pendiente</span>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>

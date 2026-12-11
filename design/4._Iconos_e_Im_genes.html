@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A; }
+    .board { width: 560px; padding: 28px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .sub { font-size: 13px; line-height: 19px; color: #475569; margin: 0 0 18px; }
+    .section-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #475569; margin: 0 0 10px; }
+    .icon-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px; }
+    .icon-card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px 10px; text-align: center; background: #F8FAFC; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .icon-label { font-size: 12px; font-weight: 600; color: #0F172A; }
+    .icon-fn { font-size: 11px; color: #475569; line-height: 14px; }
+    .media-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .media-card { border: 1px solid #E2E8F0; border-radius: 12px; padding: 14px; background: #F8FAFC; }
+    .media-card h3 { font-size: 14px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .media-card p { font-size: 12px; line-height: 17px; color: #475569; margin: 0 0 10px; }
+    .ecg-mock { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: center; height: 64px; }
+    .gauge-mock { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 8px; padding: 10px; display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">04 · Iconos e Imágenes</div>
+    <h1>Estilo Gráfico y Recursos Visuales</h1>
+    <p class="sub">Iconos vectoriales de línea acompañados de texto; fotografía solo para el trazado ECG de entrada y gráfico radial en resultados.</p>
+
+    <div class="section-title">Iconografía de Interfaz (Estilo Lineal + Texto)</div>
+    <div class="icon-grid">
+      <div class="icon-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 12h4l2-5 3 10 3-13 2 9 2-3h2"/>
+        </svg>
+        <div class="icon-label">Pulso ECG</div>
+        <div class="icon-fn">Identidad (<code style="font-size:10px;">gemini-svg.svg</code>)</div>
+      </div>
+
+      <div class="icon-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div class="icon-label">Subir ECG</div>
+        <div class="icon-fn">Carga de foto o cámara</div>
+      </div>
+
+      <div class="icon-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <div class="icon-label">Audio TTS</div>
+        <div class="icon-fn">Explicación en voz</div>
+      </div>
+
+      <div class="icon-card">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <line x1="12" y1="8" x2="12" y2="12"/>
+          <line x1="12" y1="16" x2="12.01" y2="16"/>
+        </svg>
+        <div class="icon-label">Alerta</div>
+        <div class="icon-fn">Imagen borrosa / Error</div>
+      </div>
+    </div>
+
+    <div class="section-title">Imágenes y Gráficos Funcionales</div>
+    <div class="media-grid">
+      <div class="media-card">
+        <h3>Fotografía de Trazado ECG</h3>
+        <p>Única imagen fotográfica del flujo: captura nítida de 12 derivaciones o tira de ritmo subida por el usuario.</p>
+        <div class="ecg-mock">
+          <svg width="180" height="40" viewBox="0 0 180 40" fill="none">
+            <path d="M0 24 H25 L30 18 L34 24 H44 L48 34 L54 4 L60 32 L64 24 H76 Q84 14 92 24 H115 L120 18 L124 24 H134 L138 34 L144 4 L150 32 L154 24 H180" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="media-card">
+        <h3>Medidor Radial de BPM</h3>
+        <p>Gráfico generado vía <code style="color:#0284C7;font-size:11px;">quickchart.io</code> (0–180 BPM) para lectura rápida en Tarjeta 1.</p>
+        <div class="gauge-mock">
+          <span style="font-size:20px;font-weight:700;color:#16A34A;font-variant-numeric:tabular-nums;">78 BPM</span>
+          <svg width="84" height="48" viewBox="0 0 100 58" fill="none">
+            <path d="M12 50 A38 38 0 0 1 88 50" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"/>
+            <path d="M12 50 A38 38 0 0 1 46 13" stroke="#16A34A" stroke-width="10" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

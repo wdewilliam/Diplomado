@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A; }
+    .board { width: 560px; padding: 28px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .sub { font-size: 13px; line-height: 19px; color: #475569; margin: 0 0 18px; }
+    .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 18px; }
+    .swatch { display: flex; align-items: center; gap: 12px; border: 1px solid #E2E8F0; border-radius: 12px; padding: 10px 12px; background: #FFFFFF; }
+    .chip { width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0; border: 1px solid rgba(15,23,42,0.1); }
+    .s-name { font-size: 13px; font-weight: 700; color: #0F172A; }
+    .s-hex { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; color: #0284C7; font-weight: 600; }
+    .s-role { font-size: 11px; color: #475569; line-height: 15px; margin-top: 2px; }
+    .contrast-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .cta-preview { background: #0284C7; color: #FFFFFF; border: none; padding: 12px 20px; border-radius: 10px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+    .contrast-info { font-size: 12px; line-height: 18px; color: #475569; }
+    .contrast-info strong { color: #0F172A; display: block; font-size: 13px; margin-bottom: 2px; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">03 · Paleta de Colores</div>
+    <h1>Tokens Cromáticos y Contraste</h1>
+    <p class="sub">Variables CSS extraídas del prototipo HTML y el isotipo SVG.</p>
+
+    <div class="swatches">
+      <div class="swatch">
+        <div class="chip" style="background:#F8FAFC;"></div>
+        <div>
+          <div class="s-name">Fondo (--bg)</div>
+          <div class="s-hex">#F8FAFC</div>
+          <div class="s-role">Lienzo general y zona de carga</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#FFFFFF;"></div>
+        <div>
+          <div class="s-name">Superficie (--surface)</div>
+          <div class="s-hex">#FFFFFF</div>
+          <div class="s-role">Tarjetas, cabecera y contenedor app</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#0F172A;"></div>
+        <div>
+          <div class="s-name">Texto (--text)</div>
+          <div class="s-hex">#0F172A</div>
+          <div class="s-role">Títulos, informe y fondo del isotipo</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#475569;"></div>
+        <div>
+          <div class="s-name">Texto secundario (--muted)</div>
+          <div class="s-hex">#475569</div>
+          <div class="s-role">Subtítulos, etiquetas y aviso ético</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#0284C7;"></div>
+        <div>
+          <div class="s-name">Acción principal (--primary)</div>
+          <div class="s-hex">#0284C7</div>
+          <div class="s-role">Botón principal y badge ECG AI (#E0F2FE)</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#06B6D4;"></div>
+        <div>
+          <div class="s-name">Acento pulso (SVG)</div>
+          <div class="s-hex">#06B6D4</div>
+          <div class="s-role">Trazo electrocardiográfico del isotipo</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#16A34A;"></div>
+        <div>
+          <div class="s-name">Éxito (--ok)</div>
+          <div class="s-hex">#16A34A</div>
+          <div class="s-role">Lectura válida de BPM y medidor radial</div>
+        </div>
+      </div>
+
+      <div class="swatch">
+        <div class="chip" style="background:#DC2626;"></div>
+        <div>
+          <div class="s-name">Error (--err)</div>
+          <div class="s-hex">#DC2626</div>
+          <div class="s-role">Alerta imagen borrosa (fondo #FEF2F2)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contrast-box">
+      <div class="contrast-info">
+        <strong>Legibilidad del Botón Principal</strong>
+        Fondo <code style="color:#0284C7;font-weight:600;">#0284C7</code> con texto <code style="color:#0F172A;font-weight:600;">#FFFFFF</code> en 15 px SemiBold (contraste 4.1:1+, alto destaque sobre superficie blanca).
+      </div>
+      <button class="cta-preview">Subir trazado ECG</button>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "CardioBot Visual · ECG AI",
+  "description": "Asistente académico de lectura morfológica de ECG asistida por IA con medidor gráfico de BPM, explicación en audio y chat de seguimiento.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CardioBot Visual · Vista de Resultados + Chat</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F8FAFC; --surface: #FFFFFF; --text: #0F172A; --muted: #475569;
+      --primary: #0284C7; --ok: #16A34A; --warn: #D97706; --err: #DC2626;
+    }
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .app { width: 100%; min-height: 884px; background: var(--surface); display: flex; flex-direction: column; }
+    header { padding: 14px 20px; border-bottom: 1px solid #E2E8F0; display: flex; justify-content: space-between; align-items: center; }
+    .btn-ghost { background: none; border: 1px solid #CBD5E1; border-radius: 8px; padding: 6px 10px; font-size: 12px; font-weight: 600; color: var(--text); cursor: pointer; }
+    main { flex: 1; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
+    .card { border: 1px solid #E2E8F0; border-radius: 14px; padding: 14px 16px; background: var(--surface); }
+    .kicker { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; display: block; margin-bottom: 6px; }
+    .bpm-row { display: flex; justify-content: space-between; align-items: center; }
+    .bpm-display { font-size: 28px; line-height: 34px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ok); }
+    .bpm-sub { font-size: 12px; color: var(--ok); font-weight: 600; margin-top: 2px; }
+    .audio-bar { background: var(--bg); border: 1px solid #E2E8F0; border-radius: 99px; padding: 8px 12px; display: flex; align-items: center; gap: 10px; }
+    .play-btn { width: 28px; height: 28px; border-radius: 99px; background: var(--primary); color: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .track { flex: 1; height: 4px; background: #CBD5E1; border-radius: 99px; overflow: hidden; }
+    .track-fill { width: 38%; height: 100%; background: var(--primary); }
+    .report-item { font-size: 14px; line-height: 20px; color: var(--text); margin-bottom: 6px; }
+    .report-item:last-child { margin-bottom: 0; }
+    .ethics { background: #F1F5F9; color: var(--muted); font-size: 12px; line-height: 18px; padding: 12px; border-radius: 10px; }
+    .chat-bar { padding: 12px 16px; border-top: 1px solid #E2E8F0; background: var(--bg); display: flex; gap: 8px; align-items: center; }
+    .chat-input { flex: 1; border: 1px solid #CBD5E1; border-radius: 10px; padding: 10px 12px; font-size: 14px; background: #FFFFFF; color: var(--text); }
+    .send-btn { background: var(--primary); color: #FFFFFF; border: none; border-radius: 10px; padding: 10px 14px; font-size: 14px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIwIiBoZWlnaHQ9IjgwIiB2aWV3Qm94PSIwIDAgMzIwIDgwIiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgogIAogIDxyZWN0IHg9IjgiIHk9IjEyIiB3aWR0aD0iNTYiIGhlaWdodD0iNTYiIHJ4PSIxNCIgZmlsbD0iIzBGMTcyQSIgLz4KICA8cGF0aCBkPSJNMTYgNDJIMjVMMjkgMzNMMzQgNTJMNDAgMjRMNDUgNDVMNDkgNDBINTYiIHN0cm9rZT0iIzA2QjZENCIgc3Ryb2tlLXdpZHRoPSIzLjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgLz4KICA8Y2lyY2xlIGN4PSI1NiIgY3k9IjQwIiByPSIzIiBmaWxsPSIjRkZGRkZGIiAvPgogIAogIDx0ZXh0IHg9Ijc4IiB5PSI0MiIgZmlsbD0iIzBGMTcyQSIgZm9udC1mYW1pbHk9IkludGVyLCBzeXN0ZW0tdWksIHNhbnMtc2VyaWYiIGZvbnQtd2VpZ2h0PSI3MDAiIGZvbnQtc2l6ZT0iMjQiIGxldHRlci1zcGFjaW5nPSItMC41Ij5DYXJkaW9Cb3Q8L3RleHQ+CiAgPHRleHQgeD0iNzgiIHk9IjYxIiBmaWxsPSIjMDI4NEM3IiBmb250LWZhbWlseT0iSW50ZXIsIHN5c3RlbS11aSwgc2Fucy1zZXJpZiIgZm9udC13ZWlnaHQ9IjYwMCIgZm9udC1zaXplPSIxNCIgbGV0dGVyLXNwYWNpbmc9IjEuNSI+VklTVUFMIMK3IEVDRyBBSTwvdGV4dD4KPC9zdmc+" alt="CardioBot Visual" style="height: 36px; width: auto;" data-stitch-original-src="a73491f89203353b===../../images/cardiobot-logo.svg">
+      <button class="btn-ghost">Nuevo ECG</button>
+    </header>
+
+    <main>
+      <div class="card bpm-row">
+        <div>
+          <span class="kicker">Frecuencia Estimada</span>
+          <div class="bpm-display">78 BPM</div>
+          <div class="bpm-sub">Rango sinusal normal · Clic para ampliar</div>
+        </div>
+        <svg width="104" height="60" viewBox="0 0 100 58" fill="none">
+          <path d="M12 50 A38 38 0 0 1 88 50" stroke="#E2E8F0" stroke-width="10" stroke-linecap="round"></path>
+          <path d="M12 50 A38 38 0 0 1 46 13" stroke="#16A34A" stroke-width="10" stroke-linecap="round"></path>
+        </svg>
+      </div>
+
+      <div class="card">
+        <span class="kicker">Explicación en Audio</span>
+        <div class="audio-bar">
+          <div class="play-btn">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          </div>
+          <div class="track"><div class="track-fill"></div></div>
+          <span style="font-size:11px;color:#475569;font-variant-numeric:tabular-nums;">0:14 / 0:36</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <span class="kicker">Informe Morfológico</span>
+        <div class="report-item"><strong>Frecuencia:</strong> 78 lpm estimados (intervalos R-R regulares).</div>
+        <div class="report-item"><strong>Ritmo:</strong> Sinusal regular, relación P:QRS 1:1.</div>
+        <div class="report-item"><strong>Ondas:</strong> Onda P presente antes de cada complejo QRS; complejo estrecho y segmento ST isoeléctrico.</div>
+      </div>
+
+      <div class="ethics">
+        <strong>Aviso Ético (Módulo VI):</strong> Este análisis es generado por IA con fines estrictamente académicos y de apoyo al aprendizaje en bioinstrumentación. No constituye un diagnóstico médico ni reemplaza el criterio clínico profesional.
+      </div>
+    </main>
+
+    <div class="chat-bar">
+      <input class="chat-input" type="text" placeholder="Pregunta sobre ondas P, QRS o ritmo..." readonly>
+      <button class="send-btn">Enviar</button>
+    </div>
+  </div>
+
+
+</body></html>

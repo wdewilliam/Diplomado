@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body { margin: 0; padding: 0; background: #FFFFFF; color: #0F172A; }
+    .board { width: 560px; padding: 28px; border: 1px solid #E2E8F0; border-radius: 16px; background: #FFFFFF; }
+    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #0284C7; margin-bottom: 6px; }
+    h1 { font-size: 22px; line-height: 28px; font-weight: 700; margin: 0 0 6px; color: #0F172A; }
+    .sub { font-size: 13px; line-height: 19px; color: #475569; margin: 0 0 20px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+    .variant { border-radius: 12px; padding: 18px 16px; border: 1px solid #E2E8F0; display: flex; flex-direction: column; gap: 10px; }
+    .variant.light { background: #F8FAFC; }
+    .variant.dark { background: #0F172A; border-color: #1E293B; }
+    .v-label { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+    .light .v-label { color: #475569; }
+    .dark .v-label { color: #94A3B8; }
+    .logo-box { display: flex; align-items: center; justify-content: center; padding: 8px 0; }
+    .specs { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+    .spec-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 18px; border-bottom: 1px solid #E2E8F0; padding-bottom: 8px; }
+    .spec-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .spec-key { font-weight: 600; color: #0F172A; min-width: 130px; }
+    .spec-val { color: #475569; text-align: right; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #E0F2FE; color: #0284C7; padding: 1px 6px; border-radius: 4px; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="board">
+    <div class="eyebrow">01 · Logo e Identidad</div>
+    <h1>CardioBot Visual · ECG AI</h1>
+    <p class="sub">Identidad basada en el archivo vectorial <span class="code">gemini-svg.svg</span> (320 × 80 px).</p>
+
+    <div class="grid">
+      <div class="variant light">
+        <span class="v-label">Versión fondo claro (#F8FAFC / #FFFFFF)</span>
+        <div class="logo-box">
+          <svg width="240" height="60" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="56" height="56" rx="14" fill="#0F172A" />
+            <path d="M16 42H25L29 33L34 52L40 24L45 45L49 40H56" stroke="#06B6D4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="56" cy="40" r="3" fill="#FFFFFF" />
+            <text x="78" y="42" fill="#0F172A" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5">CardioBot</text>
+            <text x="78" y="61" fill="#0284C7" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="14" letter-spacing="1.5">VISUAL · ECG AI</text>
+          </svg>
+        </div>
+      </div>
+
+      <div class="variant dark">
+        <span class="v-label">Versión fondo oscuro (#0F172A)</span>
+        <div class="logo-box">
+          <svg width="240" height="60" viewBox="0 0 320 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="8" y="12" width="56" height="56" rx="14" fill="#1E293B" />
+            <path d="M16 42H25L29 33L34 52L40 24L45 45L49 40H56" stroke="#06B6D4" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="56" cy="40" r="3" fill="#FFFFFF" />
+            <text x="78" y="42" fill="#FFFFFF" font-family="Inter, system-ui, sans-serif" font-weight="700" font-size="24" letter-spacing="-0.5">CardioBot</text>
+            <text x="78" y="61" fill="#38BDF8" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="14" letter-spacing="1.5">VISUAL · ECG AI</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="specs">
+      <div class="spec-row">
+        <span class="spec-key">Escritura de marca</span>
+        <span class="spec-val"><strong>CardioBot</strong> (Bold, tracking -0.5) + <strong>VISUAL · ECG AI</strong> (SemiBold, mayúsculas)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Isotipo</span>
+        <span class="spec-val">Contenedor redondeado (#0F172A, rx 14) con trazo ECG (#06B6D4) y punto terminal (#FFFFFF)</span>
+      </div>
+      <div class="spec-row">
+        <span class="spec-key">Ubicación</span>
+        <span class="spec-val">Cabecera fija superior de la app móvil, Pantalla de Bienvenida y perfil del bot en Telegram</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
